@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity 0.8.24;
+pragma solidity ^0.8.24;
 
 import "./IUniswapV2Router01.sol";
 
@@ -43,7 +43,7 @@ interface IUniswapV2Router02 is IUniswapV2Router01 {
         address[] calldata path,
         address to,
         uint256 deadline
-    ) external;
+    ) external; 
     function getAmountsOut(uint256 amountIn, address[] memory path)
         external
         view

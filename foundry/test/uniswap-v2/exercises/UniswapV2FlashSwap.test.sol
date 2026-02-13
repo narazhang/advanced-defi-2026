@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: MIT
-pragma solidity 0.8.24;
+pragma solidity ^0.8.24;
 
 import {Test, console2} from "forge-std/Test.sol";
 import {IERC20} from "../../../src/interfaces/IERC20.sol";
-import {IUniswapV2Router02} from
-    "../../../src/interfaces/uniswap-v2/IUniswapV2Router02.sol";
+import {
+    IUniswapV2Router02
+} from "../../../src/interfaces/uniswap-v2/IUniswapV2Router02.sol";
 import {
     DAI,
     UNISWAP_V2_ROUTER_02,
@@ -33,13 +34,17 @@ contract UniswapV2FlashSwapTest is Test {
         //               -> token.transferFrom(user, flashSwap, fee)
     }
 
-    function test_flashSwap() public {
+    function test_flashSwap1() public {
         uint256 dai0 = dai.balanceOf(UNISWAP_V2_PAIR_DAI_WETH);
         vm.prank(user);
         flashSwap.flashSwap(DAI, 1e6 * 1e18);
         uint256 dai1 = dai.balanceOf(UNISWAP_V2_PAIR_DAI_WETH);
 
         console2.log("DAI fee", dai1 - dai0);
+
+        console2.log("dai0", dai0);
+        console2.log("dai1", dai1);
+
         assertGe(dai1, dai0, "DAI balance of pair");
     }
 }

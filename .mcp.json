@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "forge_vscode": {
+    "forge_extension": {
       "url": "http://localhost:55554/mcp"
     }
   }

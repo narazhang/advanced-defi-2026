@@ -4,7 +4,9 @@ out = "out"
 libs = ["lib"]
 via_ir = true
 
+
 # See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
 
 [fmt]
 line_length = 80
+fork_url = "https://rpc.flashbots.net"
